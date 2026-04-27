@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>COD Parfum Mataram</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      font-family: Arial;
+      margin: 0;
+      background: #f5f5f5;
+    }
+
+    header {
+      background: #8e44ad;
+      color: white;
+      text-align: center;
+      padding: 15px;
+    }
+
+    .container {
+      padding: 15px;
+    }
+
+    .info {
+      background: #fff;
+      padding: 10px;
+      border-radius: 10px;
+      margin-bottom: 15px;
+      font-size: 14px;
+    }
+
+    .produk {
+      background: white;
+      padding: 10px;
+      border-radius: 10px;
+      margin-bottom: 15px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    .produk img {
+      width: 100%;
+      border-radius: 10px;
+    }
+
+    select, button {
+      width: 100%;
+      padding: 10px;
+      margin-top: 10px;
+    }
+
+    .btn {
+      background: #9b59b6;
+      color: white;
+      border: none;
+      border-radius: 5px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 10px;
+      font-size: 13px;
+      color: #555;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h2>COD Parfum</h2>
+  <p>Mataram & Lombok Barat</p>
+</header>
+
+<div class="container">
+
+  <div class="info">
+    📍 COD sistem ketemuan di lokasi yang dipilih<br>
+    ⏰ Waktu COD: Sore - Malam<br>
+    💬 Pilih produk & lokasi, lalu klik pesan
+  </div>
+
+  <!-- PRODUK 1 -->
+  <div class="produk">
+    <img src="https://via.placeholder.com/300" alt="Parfum 1">
+    <h3>Parfum Vanilla Sweet</h3>
+    <p>Aroma manis lembut, cocok untuk harian</p>
+    <p><b>Rp50.000</b></p>
+
+    <select id="lokasi1">
+      <option value="Islamic Center">Islamic Center</option>
+      <option value="Mataram Mall">Mataram Mall</option>
+      <option value="Epicentrum Mall">Epicentrum Mall</option>
+      <option value="Gerung">Gerung</option>
+    </select>
+
+    <button class="btn" onclick="pesanWA('Parfum Vanilla Sweet','lokasi1')">
+      Pesan COD
+    </button>
+  </div>
+
+  <!-- PRODUK 2 -->
+  <div class="produk">
+    <img src="https://via.placeholder.com/300" alt="Parfum 2">
+    <h3>Parfum Fresh Ocean</h3>
+    <p>Aroma segar seperti laut, cocok untuk outdoor</p>
+    <p><b>Rp65.000</b></p>
+
+    <select id="lokasi2">
+      <option value="Islamic Center">Islamic Center</option>
+      <option value="Mataram Mall">Mataram Mall</option>
+      <option value="Epicentrum Mall">Epicentrum Mall</option>
+      <option value="Gerung">Gerung</option>
+    </select>
+
+    <button class="btn" onclick="pesanWA('Parfum Fresh Ocean','lokasi2')">
+      Pesan COD
+    </button>
+  </div>
+
+</div>
+
+<footer>
+  Area COD: Mataram & Lombok Barat
+</footer>
+
+<script>
+function pesanWA(namaProduk, idLokasi) {
+  var lokasi = document.getElementById(idLokasi).value;
+  var nomor = "628XXXXXXXXXX";
+
+  var pesan = "Halo, saya ingin pesan " + namaProduk + 
+              " dengan COD di: " + lokasi;
+
+  var url = "https://wa.me/" + nomor + "?text=" + encodeURIComponent(pesan);
+
+  window.open(url, "_blank");
+}
+</script>
+
+</body>
+</html>
